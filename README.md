@@ -37,7 +37,7 @@ MemoAI is an intelligent personal memory assistant that helps you capture, organ
 
 1. Start the server:
    ```bash
-   python server.py
+   python app.py
    ```
 2. Open your browser and navigate to `http://localhost:5000`
 3. Use the interactive interface to:
@@ -60,8 +60,8 @@ The application follows a modular architecture:
 - `index.html`: Main page structure with responsive design
 - `styles.css`: Modern styling with gradient backgrounds and glass-morphism effects
 - `script.js`: Client-side interactions and API calls
-- `api.py`: Backend API endpoints for AI processing
-- `server.py`: Flask server to serve static files and API
+- `api.py`: Backend API endpoints for AI processing (legacy/ref)
+- `app.py`: Main Flask server to serve static files and API
 
 ## API Endpoints
 

@@ -4,19 +4,25 @@ from datetime import datetime
 from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 from werkzeug.utils import secure_filename
-from .config import UPLOAD_FOLDER, AUDIO_FOLDER, IMAGE_FOLDER, MEMORY_FILE
-from .processor import (
+from dotenv import load_dotenv
+
+# Import from backend package
+from backend.config import UPLOAD_FOLDER, AUDIO_FOLDER, IMAGE_FOLDER, MEMORY_FILE
+from backend.processor import (
     initialize_models, transcribe_audio, analyze_image, 
     categorize_text, get_embedding, store_memory, search_memories,
     memory
 )
 
-app = Flask(__name__, static_folder='../static', template_folder='../templates')
+# Load environment variables
+load_dotenv()
+
+app = Flask(__name__, static_folder='static', template_folder='templates')
 CORS(app)
 
 @app.route('/')
 def home():
-    return send_from_directory('../templates', 'index.html')
+    return send_from_directory('templates', 'index.html')
 
 @app.route('/uploads/<path:filename>')
 def serve_uploads(filename):
@@ -139,4 +145,9 @@ def api_delete_temp_audio():
     except Exception as e:
         return jsonify({'error': str(e)}), 500
 
+# Initialize models before running
 initialize_models()
+
+if __name__ == '__main__':
+    port = int(os.environ.get('PORT', 5000))
+    app.run(host='0.0.0.0', port=port, debug=True)

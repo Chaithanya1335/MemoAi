@@ -70,9 +70,44 @@ The application follows a modular architecture:
 - `POST /api/search-memories`: Search stored memories
 - `GET /api/status`: Check server status
 
-## Contributing
+## Deployment
 
-Feel free to fork this repository and submit pull requests. For major changes, please open an issue first to discuss what you would like to change.
+### Deploying to Streamlit Community Cloud (Easiest)
+
+1. **GitHub**: Push your code to a public GitHub repository.
+2. **Streamlit Cloud**:
+   - Go to [share.streamlit.io](https://share.streamlit.io/).
+   - Click **"Create app"**.
+   - Select your repo and set the main file to **`streamlit_app.py`**.
+3. **Secrets**: 
+   - Click "Advanced settings" before deploying.
+   - Add your secrets in the TOML format:
+     ```toml
+     Gemini_api_key = "your_key_here"
+     ```
+4. **Deploy**: Streamlit Cloud provides a very generous free tier for Python apps that is often better at handling AI models than Render/Heroku.
+
+### Deploying to Render/Heroku
+
+1. **Prerequisites**:
+   - A GitHub repository with this code.
+   - A [Render](https://render.com/) or [Heroku](https://www.heroku.com/) account.
+   - Your `Gemini_api_key`.
+
+2. **Steps**:
+   - Connect your GitHub repo to the platform.
+   - Choose **Python** as the environment.
+   - Set the **Build Command**: `pip install -r requirements.txt`
+   - Set the **Start Command**: `gunicorn app:app`
+   - Add **Environment Variables**:
+     - `Gemini_api_key`: `your_key_here`
+     - `PYTHON_VERSION`: `3.10.15`
+
+3. **Important Note on Storage**:
+   Free tiers on Render, Heroku, and Streamlit Cloud use ephemeral file systems. Uploaded files and the `memory.json`/`faiss.index` will be **wiped** on every restart. For production use, consider:
+   - Using **Render Blueprints** with a Disk mount.
+   - Switching to a cloud database (like MongoDB or Supabase) for memories.
+   - Using S3/Cloudinary for image uploads.
 
 ## License
 

@@ -1,4 +1,6 @@
+unicorn
 Flask
+streamlit
 torch
 transformers
 accelerate

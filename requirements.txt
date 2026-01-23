@@ -1,0 +1,26 @@
+Flask
+torch
+transformers
+accelerate
+datasets
+librosa
+soundfile
+sentence-transformers
+chromadb
+tiktoken
+colorama
+flask_cors
+
+# categorization
+langchain
+langchain-google-genai
+langchain-community
+langchain-core
+
+
+# image captions
+Pillow
+google-generativeai
+faiss-cpu
+python-dotenv
+Pydantic

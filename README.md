@@ -1,114 +1,157 @@
 # MemoAI - Intelligent Personal Memory Assistant
 
-MemoAI is an intelligent personal memory assistant that helps you capture, organize, and retrieve your thoughts, conversations, and experiences. Using advanced AI technology including speech recognition, natural language processing, and computer vision, MemoAI transforms your voice notes and images into searchable, categorized memories.
+![MemoAI Logo](https://placehold.co/400x200/4f46e5/white?text=MemoAI)
 
-## Features
+MemoAI is an intelligent personal memory assistant that helps you capture, categorize, and retrieve your thoughts, conversations, and visual memories with ease.
 
-- **Voice Transcription**: Convert your spoken thoughts into text using state-of-the-art speech recognition technology (Whisper AI)
-- **Smart Categorization**: Automatically categorize your thoughts into relevant topics like Daily Life, Work, Learning, and more
-- **Visual Memory**: Capture and store visual information linked to your voice notes for comprehensive memory keeping
-- **Intelligent Search**: Find any memory using natural language queries with our semantic search technology
+## 🌟 Features
 
-## Technologies Used
+- **🎤 Voice Recognition**: Convert spoken thoughts to text instantly
+- **🧠 Smart Categorization**: Automatically classify content into meaningful categories
+- **🖼️ Visual Memory**: Store and retrieve visual memories with context
+- **🔍 Intelligent Search**: Find memories using natural language queries
+- **☁️ Cloud Storage**: Powered by Pinecone vector database
+- **📱 Responsive Design**: Works on all devices
 
-- **Frontend**: HTML5, CSS3, JavaScript (ES6+)
-- **Backend**: Python Flask server
-- **AI Models**: 
-  - OpenAI's Whisper for speech-to-text
-  - Google's Gemini for text analysis and categorization
-  - Sentence Transformers for embeddings
-- **Database**: FAISS for vector storage and semantic search
-- **Architecture**: Modular design with clean separation of concerns
+## 🚀 Quick Start
 
-## Installation
+### Prerequisites
 
-1. Clone or download this repository
-2. Install the required Python packages:
-   ```bash
-   pip install -r requirements.txt
-   ```
-3. Set up your environment variables by creating a `.env` file:
-   ```
-   Gemini_api_key=your_actual_api_key_here
-   ```
-4. Make sure you have Node.js installed if you plan to enhance the frontend further
+- Python 3.10 or higher
+- Node.js (for development server)
+- Google Gemini API Key (optional for enhanced features)
+- Pinecone API Key (required - sole database backend)
 
-## Usage
+### Installation
 
-1. Start the server:
-   ```bash
-   python app.py
-   ```
-2. Open your browser and navigate to `http://localhost:5000`
-3. Use the interactive interface to:
-   - Record or upload audio files for transcription
-   - Upload images with contextual descriptions
-   - Search through your stored memories using natural language
+1. **Clone the repository:**
+```bash
+git clone <repository-url>
+cd memo-ai
+```
 
-## How to Use MemoAI
+2. **Create virtual environment:**
+```bash
+python -m venv .venv
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+```
 
-1. **Record or Upload Audio**: Click the microphone to record a voice note or upload an audio file to convert speech to text.
-2. **Process Images**: Upload images with contextual descriptions to create visual memories.
-3. **Automatic Categorization**: Your content is automatically categorized for easy retrieval.
-4. **Search Intelligently**: Use natural language to search through your stored memories.
-5. **Organize Thoughts**: Review and manage your memories in one place.
+3. **Install dependencies:**
+```bash
+pip install -r requirements.txt
+```
 
-## Architecture
+4. **Configure environment variables:**
+```bash
+cp .env.example .env
+# Edit .env and add your API keys
+```
 
-The application follows a modular architecture:
+5. **Run the application:**
+```bash
+python app.py
+```
 
-- `index.html`: Main page structure with responsive design
-- `styles.css`: Modern styling with gradient backgrounds and glass-morphism effects
-- `script.js`: Client-side interactions and API calls
-- `api.py`: Backend API endpoints for AI processing (legacy/ref)
-- `app.py`: Main Flask server to serve static files and API
+6. **Access the application:**
+Open your browser and navigate to `http://localhost:5000`
 
-## API Endpoints
+## 📁 Project Structure
 
-- `POST /api/transcribe`: Handle audio transcription
-- `POST /api/process-image`: Process images with context
-- `POST /api/search-memories`: Search stored memories
-- `GET /api/status`: Check server status
+```
+memo-ai/
+├── app.py              # Flask backend server
+├── models.py           # Database manager (Pinecone-backed)
+├── vector_store.py     # Unified Pinecone storage layer
+├── ai_services.py      # Gemini AI services
+├── index.html          # Main HTML interface
+├── script.js           # Frontend JavaScript logic
+├── styles.css          # Styling and animations
+├── requirements.txt    # Python dependencies
+├── .env.example        # Environment variables template
+├── .gitignore          # Git ignore rules
+└── uploads/            # Directory for uploaded images
+```
 
-## Deployment
+## 🔧 Configuration
 
-### Deploying to Streamlit Community Cloud (Easiest)
+### Environment Variables
 
-1. **GitHub**: Push your code to a public GitHub repository.
-2. **Streamlit Cloud**:
-   - Go to [share.streamlit.io](https://share.streamlit.io/).
-   - Click **"Create app"**.
-   - Select your repo and set the main file to **`streamlit_app.py`**.
-3. **Secrets**: 
-   - Click "Advanced settings" before deploying.
-   - Add your secrets in the TOML format:
-     ```toml
-     Gemini_api_key = "your_key_here"
-     ```
-4. **Deploy**: Streamlit Cloud provides a very generous free tier for Python apps that is often better at handling AI models than Render/Heroku.
+Create a `.env` file with the following variables:
 
-### Deploying to Render/Heroku
+```env
+# Google Gemini API Key (optional)
+GEMINI_API_KEY=your_actual_api_key_here
 
-1. **Prerequisites**:
-   - A GitHub repository with this code.
-   - A [Render](https://render.com/) or [Heroku](https://www.heroku.com/) account.
-   - Your `Gemini_api_key`.
+# Pinecone Configuration (REQUIRED)
+PINECONE_API_KEY=your_pinecone_api_key_here
+PINECONE_INDEX_NAME=memo-ai-index
 
-2. **Steps**:
-   - Connect your GitHub repo to the platform.
-   - Choose **Python** as the environment.
-   - Set the **Build Command**: `pip install -r requirements.txt`
-   - Set the **Start Command**: `gunicorn app:app`
-   - Add **Environment Variables**:
-     - `Gemini_api_key`: `your_key_here`
-     - `PYTHON_VERSION`: `3.10.15`
+# Flask Configuration
+FLASK_ENV=development
+FLASK_DEBUG=True
 
-3. **Important Note on Storage**:
-   Free tiers on Render, Heroku, and Streamlit Cloud use ephemeral file systems. Uploaded files and the `memory.json`/`faiss.index` will be **wiped** on every restart. For production use, consider:
-   - Using **Render Blueprints** with a Disk mount.
-   - Switching to a cloud database (like MongoDB or Supabase) for memories.
-   - Using S3/Cloudinary for image uploads.
+# Secret Key for sessions
+SECRET_KEY=your_secret_key_here
+```
 
-## License
+### API Endpoints
 
-This project is open source and available under the MIT License.
+- `POST /api/process-memory` - Process voice and image input
+- `GET /api/search-memories?q=query` - Search stored memories  
+- `GET /api/health` - Health check endpoint
+
+## 🛠️ Development
+
+### Running Tests
+
+```bash
+# Run unit tests
+python -m pytest tests/
+
+# Run with coverage
+python -m pytest --cov=app tests/
+```
+
+### Building for Production
+
+```bash
+# Install build tools
+pip install gunicorn
+
+# Run with Gunicorn
+gunicorn --bind 0.0.0.0:5000 app:app
+```
+
+## 🔒 Security
+
+- All API keys are stored in environment variables
+- User data is stored securely in Pinecone cloud
+- Images are sanitized before processing
+- Input validation on all endpoints
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- Google Gemini AI for natural language processing
+- Whisper ASR for speech recognition
+- Pinecone for vector similarity search and data storage
+- Sentence Transformers for embedding generation
+
+## 📞 Support
+
+For support, email support@memoai.app or join our [Discord community](https://discord.gg/memoai).
+
+---
+
+Made with ❤️ by the MemoAI Team

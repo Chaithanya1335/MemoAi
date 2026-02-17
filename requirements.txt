@@ -1,17 +1,13 @@
-unicorn
-Flask
-streamlit
-torch
-transformers
-accelerate
-datasets
-librosa
-soundfile
-sentence-transformers
-chromadb
-tiktoken
+torch 
+transformers 
+accelerate 
+datasets 
+librosa 
+soundfile 
+sentence-transformers 
+pinecone
+tiktoken 
 colorama
-flask_cors
 
 # categorization
 langchain
@@ -21,8 +17,13 @@ langchain-core
 
 
 # image captions
-Pillow
+pillow
+google-genai
 google-generativeai
-faiss-cpu
+flask
+flask-cors
+flask-limiter
 python-dotenv
-Pydantic
+werkzeug
+PyPDF2
+passlib
